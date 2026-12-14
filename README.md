@@ -2,6 +2,8 @@
 
 A booking and business management app for a mobile detailing business: customers, vehicles, jobs, invoices and follow-up reminders in one place.
 
+I run a mobile detailing business in Auckland and built this to manage my own bookings, customers, invoices and follow-ups. It's a working app, not a tutorial project.
+
 **Live demo:** https://apex-os-mehar.vercel.app/ (create an account and it fills with sample data)
 
 ![Jobs](docs/screenshots/jobs.png)
