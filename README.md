@@ -22,10 +22,8 @@ I run a mobile detailing business in Auckland and built this to manage my own bo
 |---|---|
 | ![Customers](docs/screenshots/customer.png) | ![Invoice](docs/screenshots/invoice.png) |
 | Analytics |
-|---|
-| ![Analytics](docs/screenshots/analytics.png) |
-
-![Vehicles due for a detail](docs/screenshots/reminders.png)
+|---|---|
+| ![Analytics](docs/screenshots/analytics.png) | ![Vehicles due for a detail](docs/screenshots/reminders.png) |
 
 ## Tech stack
 
