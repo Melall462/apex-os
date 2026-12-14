@@ -1,53 +1,47 @@
 # Apex OS
 
-A booking and business management app for a mobile detailing business. It replaces spreadsheets and message threads with one place for customers, vehicles, jobs, invoices and revenue.
+A booking and business management app for a mobile detailing business: customers, vehicles, jobs, invoices and follow-up reminders in one place.
 
-**Live demo:** https://apex-os-mehar.vercel.app/
-Create an account and the demo seeds sample customers, vehicles and jobs, so you can look around straight away.
+**Live demo:** https://apex-os-mehar.vercel.app/ (create an account and it fills with sample data)
 
 ![Jobs](docs/screenshots/jobs.png)
 
 ## Features
 
-- **Customers and vehicles:** one customer can have several vehicles, each with its own history
-- **Job booking:** pick a customer, a vehicle and one or more services; price and duration are copied onto the job, so changing a service later never rewrites old jobs
-- **Clash detection:** warns when a new job overlaps another open job on the same day
-- **Repeat bookings:** set a job to repeat every N weeks or months; the next booking is created when the job is done and is never dated in the past
-- **Week view:** see the week's jobs laid out by day and time
-- **Invoices:** generate an invoice for any job
-- **Analytics:** revenue chart and this month compared with last month
-- **Follow-up reminders:** customers 60 days past their last completed service are flagged, and one click opens a pre-filled email or SMS built from a message template you can edit in Settings
-- **Services catalogue and settings:** manage the services you offer, their prices and durations, and the reminder message
+- **Customers and vehicles:** one customer can have several vehicles
+- **Job booking:** choose a customer, vehicle and services; prices and durations are copied onto the job, so later price changes never rewrite old jobs
+- **Clash detection and week view:** warns when a new job overlaps another open one
+- **Repeat bookings:** repeat every N weeks or months; the next booking is never dated in the past
+- **Invoices:** generate an invoice for any job, with print or save as PDF
+- **Analytics:** revenue over time and this month compared with last
+- **Follow-up reminders:** vehicles not detailed in 60 days are listed, and one click opens a pre-filled text or email from a template set in Settings
 
-| Customer | Analytics |
+| Customers | Invoice |
 |---|---|
-| ![Customer detail](docs/screenshots/customer.png) | ![Analytics](docs/screenshots/analytics.png) |
+| ![Customers](docs/screenshots/customer.png) | ![Invoice](docs/screenshots/invoice.png) |
+
+![Vehicles due for a detail](docs/screenshots/reminders.png)
 
 ## Tech stack
 
-| Area | Tool |
-|---|---|
-| Front end | React 19, TypeScript, React Router, Vite |
-| Backend and database | Supabase (PostgreSQL and Auth) |
-| Hosting | Vercel |
-| Tests | Vitest |
+React 19, TypeScript, React Router and Vite on the front end; Supabase (PostgreSQL and Auth) for data and sign-in; Vercel for hosting; Vitest for tests.
 
 ## Data and security
 
-- Every table has a `user_id` column linked to the authenticated account
-- Row-level security policies on all tables make sure users can only read and write their own data
-- New accounts are seeded with sample data so the demo works immediately
-- No secrets are committed. Configuration lives in `.env` (see `.env.example`); the Supabase anon key is a public client key and the policies above protect the data
+- Every table has a `user_id` linked to the signed-in account
+- Row-level security policies on all tables mean users can only read and write their own data
+- New accounts are seeded with sample data
+- No secrets are committed; configuration lives in `.env` (see `.env.example`)
 
 ## Run locally
 
-Requires Node.js 18 or later and a free [Supabase](https://supabase.com) project.
+Requires Node.js 18+ and a free [Supabase](https://supabase.com) project.
 
 ```bash
 git clone https://github.com/Melall462/apex-os.git
 cd apex-os
 npm install
-cp .env.example .env     # add your Supabase URL and anon key
+cp .env.example .env   # add your Supabase URL and anon key
 npm run dev
 ```
 
@@ -57,25 +51,14 @@ npm run dev
 npm test
 ```
 
-Unit tests cover the date helpers (month-end handling, leap years, the 60-day window) and the job helpers (clash detection, end times, repeat dates, reminder text). They run against a fixed date, so results don't change from day to day.
-
-## Project structure
-
-```
-src/
-  components/   Pages and UI (Jobs, Customers, Vehicles, Analytics, Invoice, Settings...)
-  utils/        Pure helpers for dates and jobs, with unit tests
-  types/        TypeScript types for jobs and other records
-  lib/          Supabase client
-  data/         Data access
-```
+Unit tests cover the date and job helpers (month-end and leap years, the 60-day window, clash detection, repeat dates, reminder text) against a fixed date.
 
 ## Possible improvements
 
 - Scheduled, automatic reminders using a Supabase edge function
 - Database-generated IDs instead of client-generated ones
-- Tests for the components and the data layer
+- Tests for components and the data layer
 
-## About
+---
 
 Built by [Mehar Lall](https://github.com/Melall462), a self-taught developer in Auckland, NZ, to run his own detailing business.
