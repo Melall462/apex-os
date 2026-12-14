@@ -19,6 +19,9 @@ A booking and business management app for a mobile detailing business: customers
 | Customers | Invoice |
 |---|---|
 | ![Customers](docs/screenshots/customer.png) | ![Invoice](docs/screenshots/invoice.png) |
+| Analytics |
+|---|
+| ![Analytics](docs/screenshots/analytics.png) |
 
 ![Vehicles due for a detail](docs/screenshots/reminders.png)
 
